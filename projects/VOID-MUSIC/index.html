@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VOID MUSIC</title>
+    <meta name="description" content="VOID MUSIC — your personal music space.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Атмосферний фон -->
+<div class="background">
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <div class="stars"></div>
+    <div class="snow snow-one"></div>
+    <div class="snow snow-two"></div>
+    <div class="vignette"></div>
+</div>
+
+<main class="music-box">
+
+    <!-- Логотип -->
+    <header class="hero">
+
+        <div class="moon"></div>
+
+        <h1 class="logo">VOID</h1>
+
+        <div class="launcher-line">
+            <span></span>
+            <p>LAUNCHER</p>
+            <span></span>
+        </div>
+
+        <p class="subtitle">YOUR PERSONAL MUSIC SPACE</p>
+
+    </header>
+
+    <!-- Музичний плеєр -->
+    <section class="player-panel">
+
+        <div class="music-icon" id="music-icon">♫</div>
+
+        <h3 id="track-name">Guti Girl Of My Dreams</h3>
+
+        <p class="status" id="status">STOP</p>
+
+        <audio id="bg-music" preload="metadata"></audio>
+
+        <div class="progress-box">
+            <span id="current-time">0:00</span>
+
+            <input
+                type="range"
+                id="progress"
+                min="0"
+                max="1000"
+                value="0"
+            >
+
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+            <button id="prev-btn" aria-label="Попередній трек">⏮</button>
+
+            <button class="play-btn" id="play-btn" aria-label="Відтворити">
+                ▶
+            </button>
+
+            <button id="next-btn" aria-label="Наступний трек">⏭</button>
+        </div>
+
+        <div class="volume-box">
+            <button id="mute-btn" aria-label="Звук">🔊</button>
+
+            <input
+                type="range"
+                id="volume"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+            >
+        </div>
+
+    </section>
+
+    <!-- Навігація -->
+    <nav class="tabs">
+        <button class="tab active" data-tab="library">
+            ♫ Бібліотека
+        </button>
+
+        <button class="tab" data-tab="soundcloud">
+            ☁ SoundCloud
+        </button>
+    </nav>
+
+    <!-- Бібліотека -->
+    <section id="library" class="tab-content active">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="⌕  Пошук треків..."
+            autocomplete="off"
+        >
+
+        <p class="library-title">
+            МОЯ МУЗИКА
+            <span id="track-count"></span>
+        </p>
+
+        <div id="track-list" class="track-list"></div>
+
+        <p id="no-results" class="empty" hidden>
+            Треків не знайдено
+        </p>
+
+    </section>
+
+    <!-- SoundCloud -->
+    <section id="soundcloud" class="tab-content">
+
+        <p class="sc-description">
+            Шукай музику на SoundCloud
+        </p>
+
+        <form id="sc-form">
+
+            <input
+                type="search"
+                id="sc-search"
+                placeholder="Назва пісні або виконавець..."
+            >
+
+            <button type="submit" class="search-btn">
+                Знайти
+            </button>
+
+        </form>
+
+        <div id="sc-results"></div>
+
+        <p class="sc-note">
+            Результати відкриваються на SoundCloud.
+        </p>
+
+    </section>
+
+    <footer class="footer">
+        <span class="footer-line"></span>
+        VOID MUSIC PLAYER
+        <span class="footer-line"></span>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
